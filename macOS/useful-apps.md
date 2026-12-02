@@ -18,3 +18,7 @@
 ### Self-hosting
 - **Notesnook**: End-to-end encrypted note-taking app.
 - **Nextcloud**: Self-hosted file storage and sharing platform.
+
+### Utilities
+- **iRightMouse Pro (non-free)**: Add more options to Finder (like creating files) when right-clicking with a mouse. 
+  - *IMPORTANT: this is a third-party app made by a chinese company so I blocked outgoing connections with it using Lulu.*
