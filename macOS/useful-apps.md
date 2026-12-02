@@ -1,21 +1,20 @@
 ### Browsers
-- Brave Browser: secure browsing for accounts you log into
-- Firefox with uBlock origin and "never remember history" (Private web browsing)
+- **Brave Browser**: Privacy-focused browser I use for anything that requires logging into an account.
+- **Firefox**: Configured with uBlock Origin and "never remember history" for private browsing.
 
-### Logitech Options+
-- Manage logitech peripherals
+### Privacy/Security
+- **Mullvad**: VPN service with a strict no-logging policy.
+- **LuLu**: Open-source macOS firewall that blocks unwanted outgoing connections.
+- **Cryptomator**: Encrypts folders with a password before they're stored or synced. They decrypted into the Application's data folder so the un-encrypted files won't get synced from wherever their hosted. You'll also be prompted to relock files before syncing. 
 
-### Better Display (non-free)
-- Play audio through dell monitor plus a bunch of other stuff
+### Devices
+- **Logitech Options+**: Customizes buttons, gestures, and settings for Logitech peripherals.
+- **BetterDisplay**: Routes audio through my Dell monitor and offers extensive display controls.
 
-### Zed
-- Feature rich text editor (see https://github.com/seanpmaxwell/OS-n-Hardware/blob/main/all/zed-settings.json for a minimalistic settings file)
+### Coding and/or text editing
+- **VS Code**: My go-to IDE for most coding work.
+- **Zed**: Fast, feature-rich text editor ([minimalist settings file](https://github.com/seanpmaxwell/OS-n-Hardware/blob/main/all/zed-settings.json)).
 
-### Cryptomator
-- Encrypt folders with a password
-
-### Notesnook
-- Self-hosted note taking app
-
-### Nextcloud
-- Self hosted file hosting app
+### Self-hosting
+- **Notesnook**: End-to-end encrypted note-taking app.
+- **Nextcloud**: Self-hosted file storage and sharing platform.
