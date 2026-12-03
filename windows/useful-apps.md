@@ -17,7 +17,6 @@
 ## Privacy, Security & Networking
 - **Mullvad VPN**: Privacy-focused VPN that encrypts your internet connection.
 - **Tailscale**: Creates a secure private network between your devices.
-- **Gpg4win**: Encrypts and signs files and emails using OpenPGP.
 - **Cryptomator**: Encrypts files before you sync them to cloud storage.
 
 ## Productivity & Cloud
@@ -33,6 +32,7 @@
 - **balenaEtcher**: Writes OS images to USB drives and SD cards.
 - **Rufus**: Same as *balenaEtcher* but handles large files a little better
 - **Raspberry Pi Imager**: Installs Raspberry Pi OS and other images onto SD cards or USB drives.
+- **Gpg4win**: This works together with Kleopatra (was installed with it) to validate downloaded images.
 
 ## Entertainment
 - **Steam**: Valve's platform for buying and playing PC games.
