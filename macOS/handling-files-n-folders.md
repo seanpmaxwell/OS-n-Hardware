@@ -54,11 +54,13 @@ echo "Done: $USER_TO_SHARE_WITH can read and write $FOLDER"
 
 ## Delete all non-image files from a directory
 ```sh
-find /path/to/dir -type f ! \( \
-  -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' \
-  -o -iname '*.bmp' -o -iname '*.tif' -o -iname '*.tiff' -o -iname '*.webp' \
-  -o -iname '*.svg' -o -iname '*.heic' -o -iname '*.heif' -o -iname '*.avif' \
-\) -print
+find /path/to/dir -type f -exec sh -c '
+  for f do
+    case $(file -b --mime-type "$f") in
+      image/*|video/*) ;;
+      *) printf "%s\n" "$f" ;;
+    esac
+  done' sh {} +
 
 # Delete empty directories afterwards too
 find /path/to/dir -mindepth 1 -type d -empty -delete
