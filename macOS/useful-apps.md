@@ -11,7 +11,7 @@
 - **Logitech Options+**: Customizes buttons, gestures, and settings for Logitech peripherals.
 - **BetterDisplay**: Routes audio through my Dell monitor and offers extensive display controls.
 
-### Coding and/or text editing
+### Text editing / IDEs
 - **VS Code**: My go-to IDE for most coding work.
 - **Zed**: Fast, feature-rich text editor ([minimalist settings file](https://github.com/seanpmaxwell/OS-n-Hardware/blob/main/all/zed-settings.json)).
 
@@ -22,3 +22,7 @@
 ### Utilities
 - **iRightMouse Pro (non-free)**: Add more options to Finder (like creating files) when right-clicking with a mouse. 
   - *IMPORTANT: this is a third-party app made by a chinese company so I blocked outgoing connections with it using Lulu.*
+
+### Dev Tools (not including IDEs, those are under text editors)
+- **RunJS:** live interactive javascript environment
+- **OrbStack:** simulate Linux environment in MacOS (not a full virtual machine but gives you the linux command-line in an isolated environment)
