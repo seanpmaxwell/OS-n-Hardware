@@ -1,3 +1,8 @@
+### This takes your current zed settings and applies them to every user
+
+- You must be logged in as an admin
+
+```sh
 #!/bin/bash
 
 SRC="$HOME/.config/zed/settings.json"
@@ -42,3 +47,4 @@ for user in $(dscl . -list /Users UniqueID | awk '$2 >= 501 && $1 != "nobody" &&
     echo "$user: FAILED"
   fi
 done
+```
