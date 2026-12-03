@@ -1,11 +1,10 @@
-
-### Change ownership of a folder from a non-admin account but with the credentials of an admin account. 
+## Change ownership of a folder from a non-admin account but with the credentials of an admin account. 
 
 ```sh
 TARGET_USER="$(whoami)"; su - <admin_user> -c "sudo chmod -R +a '$TARGET_USER allow read,write,append,execute,delete,list,search,add_file,add_subdirectory,delete_child,readattr,writeattr,readextattr,writeextattr,readsecurity,file_inherit,directory_inherit' '<path/to/folder>'"
 ```
 
-### Give Read+Write permissions for a folder to all users of a group
+## Give Read+Write permissions for a folder to all users of a group
 
 ```bash
 bash <<'END_OF_SCRIPT'
@@ -51,4 +50,16 @@ TESTFILE="$FOLDER/.share-test-$$"
 sudo -u "$USER_TO_SHARE_WITH" sh -c 'echo hello > "$1" && cat "$1" && rm "$1"' sh "$TESTFILE"
 
 echo "Done: $USER_TO_SHARE_WITH can read and write $FOLDER"
+```
+
+## Delete all non-image files from a directory
+```sh
+find /path/to/dir -type f ! \( \
+  -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' \
+  -o -iname '*.bmp' -o -iname '*.tif' -o -iname '*.tiff' -o -iname '*.webp' \
+  -o -iname '*.svg' -o -iname '*.heic' -o -iname '*.heif' -o -iname '*.avif' \
+\) -print
+
+# Delete empty directories afterwards too
+find /path/to/dir -mindepth 1 -type d -empty -delete
 ```
