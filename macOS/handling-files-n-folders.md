@@ -8,9 +8,14 @@ TARGET_USER="$(whoami)"; su - <admin_user> -c "sudo chmod -R +a '$TARGET_USER al
 ### Give Read+Write permissions for a folder to all users of a group
 
 ```bash
+bash <<'END_OF_SCRIPT'
+# Give a group read and write access to an existing folder you own.
+# Run on a Mac as the folder's owner. No sudo or admin rights needed.
+# Paste this whole block into Terminal, or run: bash share-folder.sh
+
 # --- Settings ---------------------------------------------------------------
-USER_TO_SHARE_WITH="alice"
-FOLDER="/Users/$(whoami)/SharedFolder"
+GROUP_TO_SHARE_WITH="my-group"
+FOLDER="/Users/$(whoami)/path/of/folder/to/share"
 # ----------------------------------------------------------------------------
 
 set -euo pipefail
@@ -20,15 +25,23 @@ DIR_RIGHTS="list,add_file,search,delete,add_subdirectory,delete_child,readattr,w
 FILE_RIGHTS="read,write,delete,append,readattr,writeattr,readextattr,writeextattr,readsecurity"
 
 # Grant access to existing folders and files; new items inherit it
-sudo find "$FOLDER" -type d -exec chmod +a "user:$USER_TO_SHARE_WITH allow $DIR_RIGHTS" {} +
-sudo find "$FOLDER" -type f -exec chmod +a "user:$USER_TO_SHARE_WITH allow $FILE_RIGHTS" {} +
+find "$FOLDER" -type d -user "$(whoami)" -exec chmod +a "group:$GROUP_TO_SHARE_WITH allow $DIR_RIGHTS" {} +
+find "$FOLDER" -type f -user "$(whoami)" -exec chmod +a "group:$GROUP_TO_SHARE_WITH allow $FILE_RIGHTS" {} +
 
-# Let the user pass through each parent folder inside your home folder
+# Let the group pass through each parent folder inside your home folder
 parent="$(dirname "$FOLDER")"
 while [[ "$parent/" == "$OWNERHOME/"* ]]; do
-  chmod +a "user:$USER_TO_SHARE_WITH allow search" "$parent"
+  chmod +a "group:$GROUP_TO_SHARE_WITH allow search" "$parent"
   parent="$(dirname "$parent")"
 done
+
+# Show the result, and list anything skipped because someone else owns it
+ls -lde "$FOLDER"
+echo "Skipped (owned by another user):"
+find "$FOLDER" ! -user "$(whoami)" -print
+
+echo "Done: rules for $GROUP_TO_SHARE_WITH added to your items in $FOLDER"
+END_OF_SCRIPT
 ```
 
 #### To check it worked
