@@ -34,25 +34,19 @@ bindkey '^X^E' edit-command-line-end
 ```sh
 #!/bin/bash
 set -e
-SHARED=/usr/local/etc/zed-shell.zsh
-LINE="[[ -r $SHARED ]] && source $SHARED"
+SHARED=/usr/local/etc/editor-shell.zsh
+OLD=/usr/local/etc/zed-shell.zsh
 
-sudo mkdir -p /usr/local/etc /usr/local/bin
-sudo ln -sf /Applications/Zed.app/Contents/MacOS/cli /usr/local/bin/zed
+sudo mkdir -p /usr/local/etc
 
 sudo tee "$SHARED" > /dev/null <<'EOF'
 # Custom Path export for homebrew where "brewadmin" is a shared homebrew account
-export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="/opt/homebrew/bin:$PATH"
 alias brew='sudo -H -u brewadmin /opt/homebrew/bin/brew'
 
-# Use Zed for Ctrl+X Ctrl+E and other programs that open an editor.
-# Fall back to nano over SSH, where a Zed window wouldn't be visible.
-if [[ -n "$SSH_CONNECTION" ]]; then
-  export VISUAL=nano
-else
-  export VISUAL="/usr/local/bin/zed --wait"
-fi
-export EDITOR="$VISUAL"
+# Use nano for Ctrl+X Ctrl+E and other programs that open an editor.
+export VISUAL=nano
+export EDITOR=nano
 
 # Open the current command in $VISUAL with Ctrl+X Ctrl+E,
 # then put the cursor at the end of the command.
@@ -67,11 +61,15 @@ bindkey '^X^E' edit-command-line-end
 EOF
 sudo chmod 644 "$SHARED"
 
-# Load it for all users (only add the line once)
+# Remove the old Zed line from /etc/zshrc and add the new one once
+sudo cp /etc/zshrc /etc/zshrc.backup-before-nano
+sudo sed -i '' '/zed-shell\.zsh/d' /etc/zshrc
 if ! grep -qF "$SHARED" /etc/zshrc; then
-  sudo cp /etc/zshrc /etc/zshrc.backup-before-zed
-  echo "$LINE" | sudo tee -a /etc/zshrc > /dev/null
+  echo "[[ -r $SHARED ]] && source $SHARED" | sudo tee -a /etc/zshrc > /dev/null
 fi
+sudo rm -f "$OLD"
 
-echo "Done. Open a new Terminal window."
+echo "Done. Open a new Terminal window.";
 ```
+
+- Quite "Terminal" and start a new one
