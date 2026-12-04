@@ -1,9 +1,8 @@
 ### Default (display will turn off)
-```sh
-caffeinate -i
-```
+- `caffeinate -i`
 
 ### Suspend sleep for 5 hours (t is seconds)
-```sh
-caffeinate -i -t 18000
-```
+- `caffeinate -i -t 18000`
+
+### Turn off the display without sleeping
+- `pmset displaysleepnow`
