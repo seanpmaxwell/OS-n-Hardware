@@ -3,11 +3,7 @@
 - Delete all files in a directory by glob search: `find /path/to/folder -type f -name "*.json" -delete`
 
 
-## Change ownership of a folder from a non-admin account but with the credentials of an admin account. 
 
-```sh
-TARGET_USER="$(whoami)"; su - <admin_user> -c "sudo chmod -R +a '$TARGET_USER allow read,write,append,execute,delete,list,search,add_file,add_subdirectory,delete_child,readattr,writeattr,readextattr,writeextattr,readsecurity,file_inherit,directory_inherit' '<path/to/folder>'"
-```
 
 
 
