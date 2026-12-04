@@ -137,4 +137,4 @@ A single screen needs no BetterDisplay arrangement, but Rectangle Pro can still 
 
 
 ## Bonus
-Sometimes our layouts don't always end up the right way when moving our laptops around and it helps to have a backup. This ![Tutorial](./BONUS.md) here explains how to setup an executable which allows us the fire our layouts directly from bash. 
+Sometimes our layouts don't always end up the right way when moving our laptops around and it helps to have a backup. This [Tutorial](./BONUS.md) here explains how to setup an executable which allows us the fire our layouts directly from bash. 
