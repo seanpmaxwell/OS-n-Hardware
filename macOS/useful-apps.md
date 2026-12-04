@@ -22,6 +22,7 @@
 ### Utilities
 - **iRightMouse Pro (non-free)**: Add more options to Finder (like creating files) when right-clicking with a mouse. 
   - *IMPORTANT: this is a third-party app made by a chinese company so I blocked outgoing connections with it using Lulu.*
+- **Better Touch Tool**: Much more stable than logitech options for customizing mouse/keyboard behavior. 
 
 ### Dev Tools (not including IDEs, those are under text editors)
 - **RunJS:** live interactive javascript environment
