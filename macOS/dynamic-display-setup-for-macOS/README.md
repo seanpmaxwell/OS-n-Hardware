@@ -1,4 +1,4 @@
-# Plug, Snap, Done: A Self-Restoring Mac Desk Setup
+# Plug, Snap, Done: A Self-Adjusting Mac Desk Setup
 
 Use **BetterDisplay** to put your screens back where they belong and **Rectangle Pro** to put your windows back where you left them.
 
