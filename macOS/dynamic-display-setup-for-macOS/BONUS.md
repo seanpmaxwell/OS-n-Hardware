@@ -1,4 +1,4 @@
-## Optional: Apply layouts from a script
+## Bonus: Apply layouts from a script
 
 Rectangle Pro's triggers can miss. For example, a monitor may wake after the layout fires, or a display may come back under a new ID. A small script gives you a one-keypress backup, and it picks the right layout for you.
 
