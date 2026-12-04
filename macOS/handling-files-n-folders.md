@@ -11,16 +11,4 @@ TARGET_USER="$(whoami)"; su - <admin_user> -c "sudo chmod -R +a '$TARGET_USER al
 
 
 
-## Delete all non-image files from a directory
-```sh
-find /path/to/dir -type f -exec sh -c '
-  for f do
-    case $(file -b --mime-type "$f") in
-      image/*|video/*) ;;
-      *) printf "%s\n" "$f" ;;
-    esac
-  done' sh {} +
 
-# Delete empty directories afterwards too
-find /path/to/dir -mindepth 1 -type d -empty -delete
-```
