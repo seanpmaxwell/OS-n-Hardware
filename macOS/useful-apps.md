@@ -7,10 +7,10 @@
 - **LuLu**: Open-source macOS firewall that blocks unwanted outgoing connections.
 - **Cryptomator**: Encrypts folders with a password before they're stored or synced. They decrypted into the Application's data folder so the un-encrypted files won't get synced from wherever their hosted. You'll also be prompted to relock files before syncing. 
 
-### Devices
+### Devices (all apps below are non-free)
 - **Better Touch Tool**: Much more stable than logitech options for customizing mouse/keyboard behavior. 
 - **BetterDisplay**: Routes audio through my Dell monitor and offers extensive display controls.
-- **iRightMouse Pro (non-free)**: Add more options to Finder (like creating files) when right-clicking with a mouse. 
+- **iRightMouse Pro**: Add more options to Finder (like creating files) when right-clicking with a mouse. 
   - *IMPORTANT: this is a third-party app made by a chinese company so I blocked outgoing connections with it using Lulu.*
 - **Rectangle Pro**: Configuring window arrangement for different setups
 
