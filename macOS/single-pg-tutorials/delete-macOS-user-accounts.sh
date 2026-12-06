@@ -1,5 +1,5 @@
 #!/bin/bash
-# Deletes the sp-mbl and spdev-mbl macOS accounts and their home folders.
+# Deletes the "user1" and "user2" macOS accounts and their home folders.
 # Usage: sudo bash delete-extra-users.sh
 
 USERS=("user1" "user2")
