@@ -66,12 +66,39 @@ duti -s dev.zed.Zed .tsx all
 duti -s dev.zed.Zed .mts all
 duti -s dev.zed.Zed .cts all
 
-# Web
+# Web/Css
 duti -s dev.zed.Zed .css all
 duti -s dev.zed.Zed .scss all
-duti -s dev.zed.Zed .vue all
+duti -s dev.zed.Zed .sass all
+duti -s dev.zed.Zed .less all
+duti -s dev.zed.Zed .styl all
+duti -s dev.zed.Zed .stylus all
+duti -s dev.zed.Zed .pcss all
+duti -s dev.zed.Zed .postcss all
+
+# Web/HTML
+duti -s dev.zed.Zed .html all
+duti -s dev.zed.Zed .htm all
+duti -s dev.zed.Zed .xhtml all
+duti -s dev.zed.Zed .xht all
+duti -s dev.zed.Zed .shtml all
+duti -s dev.zed.Zed .phtml all
+duti -s dev.zed.Zed .svg all
+
+# Web/HTML-templates
+duti -s dev.zed.Zed .ejs all
+duti -s dev.zed.Zed .erb all
+duti -s dev.zed.Zed .hbs all
+duti -s dev.zed.Zed .handlebars all
+duti -s dev.zed.Zed .mustache all
+duti -s dev.zed.Zed .pug all
+duti -s dev.zed.Zed .jade all
+duti -s dev.zed.Zed .njk all
+duti -s dev.zed.Zed .twig all
+duti -s dev.zed.Zed .liquid all
+duti -s dev.zed.Zed .astro all
 duti -s dev.zed.Zed .svelte all
-duti -s dev.zed.Zed .php all
+duti -s dev.zed.Zed .vue all
 
 # Systems
 duti -s dev.zed.Zed .c all
