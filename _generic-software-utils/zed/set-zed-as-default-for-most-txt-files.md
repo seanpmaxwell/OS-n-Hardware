@@ -54,8 +54,6 @@ done
 ### Here's an example with the commands run individually
 
 ```sh
-#!/bin/bash
-
 # JavaScript and TypeScript
 duti -s dev.zed.Zed .js all
 duti -s dev.zed.Zed .jsx all
