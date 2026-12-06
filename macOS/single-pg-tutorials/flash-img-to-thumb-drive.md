@@ -1,0 +1,15 @@
+# Create a bootable thumb drive in macOS using only the terminal
+
+```bash
+diskutil list external
+```
+
+```bash
+diskutil unmountDisk /dev/diskN
+```
+
+```bash
+sudo dd if=$HOME/Downloads/debian-live-13.x.y-amd64-gnome.iso of=/dev/rdiskN bs=4m && sync && diskutil eject /dev/diskN
+```
+
+Use the `rdisk` name (several times faster) and double-check `N`. Afterwards macOS will say it can't read the disk: click **Ignore**, not Initialize. Then take the stick to the Windows machine and boot it with F12 as in section 2.
