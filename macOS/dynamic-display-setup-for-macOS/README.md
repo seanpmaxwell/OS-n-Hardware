@@ -11,10 +11,10 @@ Use **BetterDisplay** to put your screens back where they belong and **Rectangle
 
 - A Mac laptop (MacBook) with at least one external monitor
 - **macOS 13.5 or later**, to run both apps
-  - BetterDisplay 5 needs macOS 26.3 or later. On macOS 13.5 up to that, use BetterDisplay 4.
+  - BetterDisplay 5 needs macOS 26.3 or later.
   - Rectangle Pro needs macOS 13.5 or later.
-- **BetterDisplay Pro** (Layout Protection is a paid feature; a 14-day trial is available)
-- **Rectangle Pro** (paid, with a 10-day trial)
+- **BetterDisplay Pro** (Layout Protection is a paid feature)
+- **Rectangle Pro** (paid)
 
 Requirements and pricing can change, so check each developer's site before buying.
 
@@ -134,7 +134,3 @@ A single screen needs no BetterDisplay arrangement, but Rectangle Pro can still 
 | A window is off-screen | Select the app, then try **Window > Fill** or **Center** in the menu bar (available options vary) |
 
 **Changed your desk?** Update your BetterDisplay rules and save your Rectangle Pro layout again.
-
-
-## Bonus
-Sometimes our layouts don't always end up the right way when moving our laptops around and it helps to have a backup. This [Tutorial](./BONUS.md) here explains how to setup an executable which allows us the fire our layouts directly from bash. 
