@@ -56,7 +56,7 @@ mkdir -p ~/xubuntu-vm && cd ~/xubuntu-vm
 
 ### Step 3: Download and verify the ISO
 
-Download the latest **amd64** desktop ISO for Xubuntu from <https://cdimage.ubuntu.com/xubuntu/releases/>. Download the `SHA256SUMS` file from the same release directory, then verify:
+Download `xubuntu-26.10-desktop-amd64.iso` from <https://cdimage.ubuntu.com/xubuntu/releases/26.10/release/>. Download the `SHA256SUMS` file from the same directory, then verify:
 
 ```bash
 shasum -a 256 -c SHA256SUMS --ignore-missing
@@ -170,9 +170,9 @@ ls /opt/homebrew/share/qemu/edk2-aarch64-code.fd
 
 ### Step 3 (Apple silicon): ARM64 ISO
 
-Xubuntu doesn't always publish an arm64 desktop ISO, so check <https://cdimage.ubuntu.com/xubuntu/releases/> first. If there's an arm64 image, download it and verify it as in Step 3 above.
+Xubuntu 26.10 has no arm64 desktop ISO. Its release page only lists amd64 desktop and minimal images plus a riscv64 minimal one. So install **Ubuntu Server for ARM** and add the Xubuntu desktop afterwards (see [Step 6](#step-6-apple-silicon-install)).
 
-If there isn't one, use **Ubuntu Server for ARM** from <https://ubuntu.com/download/server/arm> and add the Xubuntu desktop after installing (see [Step 6](#step-6-apple-silicon-install)). Verify the checksum the same way.
+Download `ubuntu-26.10-live-server-arm64.iso` and `SHA256SUMS` from <https://cdimage.ubuntu.com/releases/26.10/release/>, then verify as in Step 3 above. Skip the `+largemem` variant.
 
 ### Step 5 (Apple silicon): Boot the installer
 
@@ -194,8 +194,7 @@ The first boot takes a minute or two with a black screen. That's normal.
 
 ### Step 6 (Apple silicon): Install
 
-- **Xubuntu ARM ISO:** same as Intel/AMD Step 6.
-- **Ubuntu Server ISO:** the installer is text-based. Accept the defaults, use the whole virtual disk, and skip the extra snap packages. After it finishes, shut the VM down, remove the `-drive ...<iso>...` line, boot with the command below, log in, and run:
+The Ubuntu Server installer is text-based. Accept the defaults, use the whole virtual disk, and skip the extra snap packages. After it finishes, shut the VM down, remove the `-drive ...<iso>...` line, boot with the Step 9 command below, log in, and run:
 
 ```bash
 sudo apt update
@@ -204,6 +203,8 @@ sudo reboot
 ```
 
 The desktop installs from the network and takes a while.
+
+Don't skip `xubuntu-desktop`: without it the VM is terminal-only, with no graphical desktop.
 
 ### Step 9 (Apple silicon): Boot the installed system
 
