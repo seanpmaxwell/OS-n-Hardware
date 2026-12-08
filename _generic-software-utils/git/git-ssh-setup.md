@@ -8,12 +8,10 @@ sudo apt update && sudo apt install -y git curl jq openssh-client
 
 2. **Use a script to set your credentials and generate an ssh key:**
 
-Copy **`setup-git.sh`** (in this folder) below in your local directory and run it with bash.
-
-**OR**
-
-Call the script directly:
-- `curl -fsSL https://raw.githubusercontent.com/seanpmaxwell/OS-n-Hardware/refs/heads/main/_generic-software-utils/git/setup-local-ssh-creds.sh -o script.sh`
+- 2 ways to call the script:
+  - Copy **`setup-git.sh`** (in this github folder) to your local directory and run it with bash, passing your github username as the first (and only argument)
+  - Call the script directly:
+    - `curl -fsSL https://raw.githubusercontent.com/seanpmaxwell/OS-n-Hardware/refs/heads/main/_generic-software-utils/git/setup-local-ssh-creds.sh | bash <your github username>`
 
 - Follow the prompts: don't enter a passphrase unless you want to use it every time you run git push.
 - To override the name from your GitHub profile, use `./setup-git.sh <github username> "Your Name"`.
