@@ -206,7 +206,7 @@ qemu-system-aarch64 \
   -smp 4 -m 6144 \
   -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd \
   -drive file=xubuntu.qcow2,if=virtio,format=qcow2 \
-  -device virtio-gpu-pci,xres=1280,yres=800 \     <-- // Change size here
+  -device virtio-gpu-pci,xres=1280,yres=800 \          # <-- Change size here
   -device qemu-xhci -device usb-kbd -device usb-tablet \
   -nic user,model=virtio-net-pci \
   -chardev qemu-vdagent,id=vdagent,clipboard=on \
