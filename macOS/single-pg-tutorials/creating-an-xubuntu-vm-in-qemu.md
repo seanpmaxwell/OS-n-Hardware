@@ -131,6 +131,10 @@ qemu-system-x86_64 \
   -device virtserialport,chardev=vdagent,name=com.redhat.spice.0
 ```
 
+For clipboard sharing to work, run `sudo apt install spice-vdagent` inside the VM and restart it. Clipboard sharing exposes anything you copy, passwords included, to the Mac side, so drop the last three lines if you don't want that.
+
+### 10. Tips
+
 Run this command and reboot to increase the size of the image to use all available space:
 
 ```bash
@@ -138,14 +142,12 @@ sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
 df -h /
 ```
 
-For clipboard sharing to work, run `sudo apt install spice-vdagent` inside the VM and restart it. Clipboard sharing exposes anything you copy, passwords included, to the Mac side, so drop the last three lines if you don't want that.
-
 For routine updates, I recommend this script [here](https://github.com/seanpmaxwell/OS-n-Hardware/blob/main/linux/routine-update/routine-update--xubuntu-qemu.sh) because it contains safety measures geared towards VMs.
 
 
 ## 2. Apple silicon
 
-Follow **Steps 1, 2, 4, 7 and 8 from [Intel/AMD](#1-intelamd) exactly as written**, with two changes: in Step 1 you'll use `qemu-system-aarch64` (it's installed with the same `brew install qemu`), and the disk can be named anything, so `xubuntu.qcow2` is fine. Only the steps below differ.
+Follow **Steps 1, 2, 4, 7, 8 and 10 from [Intel/AMD](#1-intelamd) exactly as written**, with two changes: in Step 1 you'll use `qemu-system-aarch64` (it's installed with the same `brew install qemu`), and the disk can be named anything, so `xubuntu.qcow2` is fine. Only the steps below differ.
 
 ### Differences from Intel/AMD
 
@@ -223,7 +225,7 @@ qemu-system-aarch64 \
   -device virtserialport,chardev=vdagent,name=com.redhat.spice.0
 ```
 
-Disk resizing, clipboard setup, and its caveat are the same as in Intel/AMD Step 9.
+Clipboard setup and its caveat are the same as in Intel/AMD Step 9.
 
 ***
 
