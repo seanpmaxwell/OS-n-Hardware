@@ -353,6 +353,33 @@ sudo mkdir -p /mnt/share
 sudo mount -t 9p -o trans=virtio share /mnt/share
 ```
 
+Make sure to refresh the "File" browser under View -> Reload.
+
+If you're having permission issues, here's a .command file that automatically grants everyone read access to the `./vmshare` folder so the VM can view files in there. Make it executable with `chmod +x ./vmshare` and if macOS says it can authorize it: Click done -> System Settings -> Privacy and Security (scroll to the bottom) -> Find the .command file and select "Open anyway" 
+
+**share-vmshare.command**
+```
+#!/bin/bash
+# Gives everyone read access to everything in the vmshare folder
+# that sits next to this script.
+
+target="$(cd "$(dirname "$0")" && pwd)/vmshare"
+
+if [ ! -d "$target" ]; then
+  echo "Folder not found: $target"
+  echo "Put this file in the same folder that contains vmshare."
+  exit 1
+fi
+
+# a+rX: read for all files, plus open (execute) permission for folders
+if chmod -R a+rX "$target"; then
+  echo "Done. Everyone can now read everything in $target"
+else
+  echo "Some items could not be changed (see the messages above)."
+  exit 1
+fi
+```
+
 Both sides can then use the folder while the VM is running. If you get permission errors in the VM, use `sudo`.
 
 ### 4.b Connecting external media (e.g. a thumb drive)
