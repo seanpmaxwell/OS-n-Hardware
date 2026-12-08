@@ -13,7 +13,7 @@ Copy **`setup-git.sh`** (in this folder) below in your local directory and run i
 **OR**
 
 Call the script directly:
-- `curl -fsSL https://raw.githubusercontent.com/seanpmaxwell/OS-n-Hardware/refs/heads/main/_generic-software-utils/git/setup-local-ssh-creds.sh`
+- `curl -fsSL https://raw.githubusercontent.com/seanpmaxwell/OS-n-Hardware/refs/heads/main/_generic-software-utils/git/setup-local-ssh-creds.sh -o script.sh`
 
 - Follow the prompts: don't enter a passphrase unless you want to use it every time you run git push.
 - To override the name from your GitHub profile, use `./setup-git.sh <github username> "Your Name"`.
