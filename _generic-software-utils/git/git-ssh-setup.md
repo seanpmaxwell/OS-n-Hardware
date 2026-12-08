@@ -57,6 +57,7 @@ echo "Public key created (copy this to GitHub):"
 ```
 
 - Run it with: `bash ./setup-git.sh <github username>`
+ - Follow the prompts: don't enter a passphrase unless you want to use it every time you run git push.
 - To override the name from your GitHub profile, use `./setup-git.sh <github username> "Your Name"`.
 
 3. Add the public key to Github
@@ -67,7 +68,7 @@ echo "Public key created (copy this to GitHub):"
 - Paste the output from the `cat` command into the key text area.
 - Run `ssh -T git@github.com`. Type yes at the prompt.
 - If if worked you should see:
-    - Hi excid3! You've successfully authenticated, but GitHub does not provide shell access.
+    - `Hi excid3! You've successfully authenticated, but GitHub does not provide shell access.`
 
 4. Now you should be able to clone a repo with:
 - `git clone git@github.com:<your_username>/<repo_name>`
