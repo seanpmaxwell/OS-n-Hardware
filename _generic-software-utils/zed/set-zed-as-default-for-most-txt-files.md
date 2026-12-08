@@ -1,4 +1,6 @@
-### This sets `zed` as the default text editor for all major well-known text file extensions. 
+# This sets `zed` as the default text editor for all major well-known text file extensions. 
+
+## macOS
 
 - You must have `duti` installed
 - You must run this as an `admin`
@@ -144,4 +146,17 @@ duti -s dev.zed.Zed .yaml all
 duti -s dev.zed.Zed .yml all
 duti -s dev.zed.Zed .xml all
 duti -s dev.zed.Zed public.plain-text all
+```
+
+## linux
+
+```sh
+{
+  grep '^text/' /usr/share/mime/types
+  printf '%s\n' \
+    application/json application/xml application/yaml application/x-yaml \
+    application/toml application/javascript application/sql \
+    application/x-shellscript application/x-php application/x-ruby \
+    application/x-perl application/x-zerosize image/svg+xml
+} | xargs xdg-mime default dev.zed.Zed.desktop
 ```
