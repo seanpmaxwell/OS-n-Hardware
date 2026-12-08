@@ -19,7 +19,7 @@ uname -m
 
 1. [Intel/AMD](#1-intelamd)
 2. [Apple silicon](#2-apple-silicon)
-3. [Handling the VMs window size and sharpness](#3-handling-the-vms-window-size-and-sharpness)
+3. [Sharing files and folders](#3-sharing-files-and-folders)
 4. [Connecting external media (e.g. thumb drive)](#4-connecting-external-media-eg-thumb-drive)
 5. [Troubleshooting](#5-troubleshooting)
 
@@ -319,7 +319,26 @@ If `xrandr` reports that it can't open the display, you're probably at a text co
 
 <p align="center">· · ·</p>
 
-## 4. Connecting external media (e.g. thumb drive):
+## 4. Sharing files and folders
+
+### 4.a Creating a shared folder
+
+**If you only want to move files between the Mac and the VM,** a shared folder is easier than swapping the card. Add this to your QEMU command, above the last line:
+
+```bash
+  -virtfs local,path="$HOME/vmshare",mount_tag=share,security_model=mapped-xattr \
+```
+
+Run `mkdir -p ~/vmshare` on the Mac before starting the VM, then in the guest:
+
+```bash
+sudo mkdir -p /mnt/share
+sudo mount -t 9p -o trans=virtio share /mnt/share
+```
+
+Both sides can then use the folder while the VM is running.
+
+### 4.b Connecting external media
 
 QEMU doesn't pass host devices to the guest automatically, so `qemu-xhci` only gives the VM a USB controller with your virtual keyboard and tablet on it. On macOS, the most reliable fix is to hand the stick to the VM as a raw disk.
 
@@ -369,6 +388,32 @@ The same commands work, because macOS treats a microSD card as just another disk
 Then use the card's number in place of `disk4`. Pass the whole disk (`/dev/rdisk4`), not a partition (`/dev/rdisk4s1`).
 
 The guest will still see it as a USB drive, so it will probably show up as `/dev/sda` rather than `/dev/mmcblk0`. If it mounts read-only and you're using a full-size SD adapter, check that the adapter's lock switch is off.
+
+You don't have to shut it down, but **unmounting in the guest isn't enough**, because the VM still has the card attached. The Mac and the VM should never use it at the same time, or you can corrupt it.
+
+6. To make it detachable, give the device an ID (this takes one restart):
+
+```bash
+  -device usb-storage,drive=stick,id=sdcard \
+```
+
+**VM → Mac**
+
+1. In the guest: `sudo umount /mnt`
+2. In the QEMU window, open **View → compatmonitor0** and type `device_del sdcard`
+3. On the Mac: `diskutil mountDisk /dev/disk5`
+
+**Mac → VM**
+
+1. On the Mac: `diskutil unmountDisk /dev/disk5`
+2. In the QEMU monitor:
+   ```
+   drive_add 0 if=none,id=stick,format=raw,file=/dev/rdisk5
+   device_add usb-storage,drive=stick,id=sdcard
+   ```
+3. In the guest, check the name with `lsblk` and mount it again.
+
+Use a format both systems can read and write, such as exFAT. macOS can't read ext4 without extra software.
 
 <p align="center">· · ·</p>
 
