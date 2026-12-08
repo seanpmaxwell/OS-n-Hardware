@@ -130,9 +130,15 @@ qemu-system-x86_64 \
   -device virtserialport,chardev=vdagent,name=com.redhat.spice.0
 ```
 
+Run this command and reboot to increase the size of the image to use all available space:
+
+```bash
+sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+df -h /
+```
+
 For clipboard sharing to work, run `sudo apt install spice-vdagent` inside the VM and restart it. Clipboard sharing exposes anything you copy, passwords included, to the Mac side, so drop the last three lines if you don't want that.
 
----
 
 ## 2. Apple silicon
 
@@ -214,9 +220,9 @@ qemu-system-aarch64 \
   -device virtserialport,chardev=vdagent,name=com.redhat.spice.0
 ```
 
-Clipboard setup and its caveat are the same as in Intel/AMD Step 9.
+Disk resizing, clipboard setup, and its caveat are the same as in Intel/AMD Step 9.
 
----
+***
 
 ## 3. Handling the VM's window size and sharpness
 
@@ -301,6 +307,8 @@ EOF
 Xfce's saved display settings can sometimes override it. In that case, add them as a startup command under **Settings → Session and Startup → Application Autostart**.
 
 If `xrandr` reports that it can't open the display, you're probably at a text console or in an SSH session, so run it from a terminal on the desktop. For your setup, changing `xres` and `yres` in the boot script is still the simpler option.
+
+***
 
 ## 4. Troubleshooting
 
