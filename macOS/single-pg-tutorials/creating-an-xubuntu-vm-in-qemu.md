@@ -18,22 +18,8 @@ uname -m
 ## Table of contents
 
 1. [Intel/AMD](#1-intelamd)
-   - [Step 1: Install QEMU](#step-1-install-qemu)
-   - [Step 2: Make a work folder](#step-2-make-a-work-folder)
-   - [Step 3: Download and verify the ISO](#step-3-download-and-verify-the-iso)
-   - [Step 4: Create the virtual disk](#step-4-create-the-virtual-disk)
-   - [Step 5: Boot the installer](#step-5-boot-the-installer)
-   - [Step 6: Install](#step-6-install)
-   - [Step 7: Shut down](#step-7-shut-down)
-   - [Step 8: Snapshot and backup](#step-8-snapshot-and-backup)
-   - [Step 9: Boot the installed system](#step-9-boot-the-installed-system)
 2. [Apple silicon](#2-apple-silicon)
-   - [Differences from Intel/AMD](#differences-from-intelamd)
-   - [Step 3 (Apple silicon): ARM64 ISO](#step-3-apple-silicon-arm64-iso)
-   - [Step 5 (Apple silicon): Boot the installer](#step-5-apple-silicon-boot-the-installer)
-   - [Step 6 (Apple silicon): Install](#step-6-apple-silicon-install)
-   - [Step 9 (Apple silicon): Boot the installed system](#step-9-apple-silicon-boot-the-installed-system)
-3. [Troubleshooting](#3-troubleshooting)
+4. [Troubleshooting](#3-troubleshooting)
 
 ---
 
@@ -232,7 +218,91 @@ Clipboard setup and its caveat are the same as in Intel/AMD Step 9.
 
 ---
 
-## 3. Troubleshooting
+## 3. Handling the VM's window size and sharpness
+
+If your monitor has very different display configurations than the VM, this can make the content of the VM very ugly. To fix this, we need to set a window resolution in the boot command and also in Xubuntu. Note: your setting may not be available in the Systems Settings UI so use the terminal:
+
+Boot command:
+
+```sh
+qemu-system-aarch64 \
+  -machine virt,highmem=on \
+  -accel hvf \
+  -cpu host \
+  -smp 4 -m 6144 \
+  -bios "$FIRMWARE" \
+  -drive file="$DISK_IMAGE",if=virtio,format=qcow2 \
+  -device virtio-gpu-pci,xres=1680,yres=1340 \
+  -display cocoa,zoom-to-fit=on,zoom-interpolation=on \
+  -device qemu-xhci -device usb-kbd -device usb-tablet \
+  -nic user,model=virtio-net-pci \
+  -chardev qemu-vdagent,id=vdagent,clipboard=on \
+  -device virtio-serial-pci \
+  -device virtserialport,chardev=vdagent,name=com.redhat.spice.0
+  ```
+
+Below are the steps for Xubuntu:
+
+**1. Find your display's name**
+```bash
+xrandr
+```
+Look for the line that says `connected`. In a QEMU VM it's usually `Virtual-1`.
+
+**2. Generate the timing line**, using your own width and height in the boot command:
+```bash
+cvt 1680 1340 60
+```
+
+**3. Add and apply it.** Paste everything after `Modeline` from that output into the first command:
+```bash
+xrandr --newmode <everything after Modeline>
+xrandr --addmode Virtual-1 "1680x1340_60.00"
+xrandr --output Virtual-1 --mode "1680x1340_60.00"
+```
+
+Example:
+```sh
+xrandr --newmode "1680x1340_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync
+xrandr --addmode Virtual-1 "1680x1340_60.00"
+xrandr --output Virtual-1 --mode "1680x1340_60.00"
+```
+
+`cvt` may round the width to a multiple of 8, so use the exact mode name it prints.
+
+**This lasts only until you log out.** To keep it, put the three `xrandr` commands, with the real numbers filled in, in `~/.xprofile`. 
+
+The `<everything after Modeline>` part was a placeholder. Here it is filled in with your numbers; paste all three lines:
+
+```bash
+xrandr --newmode "1680x1340_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync
+xrandr --addmode Virtual-1 "1680x1340_60.00"
+xrandr --output Virtual-1 --mode "1680x1340_60.00"
+```
+
+The screen should switch right away. If you want to undo it:
+
+```bash
+xrandr --output Virtual-1 --mode 1600x1200
+```
+
+Once you're happy with it, this saves it for future logins. It replaces any existing `~/.xprofile`, which a fresh install usually doesn't have:
+
+- Replace <> values with your settings:
+
+```bash
+cat > ~/.xprofile <<'EOF'
+xrandr --newmode <"1680x1340_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync>
+xrandr --addmode Virtual-1 <"1680x1340_60.00">
+xrandr --output Virtual-1 --mode <"1680x1340_60.00">
+EOF
+```
+
+Xfce's saved display settings can sometimes override it. In that case, add them as a startup command under **Settings → Session and Startup → Application Autostart**.
+
+If `xrandr` reports that it can't open the display, you're probably at a text console or in an SSH session, so run it from a terminal on the desktop. For your setup, changing `xres` and `yres` in the boot script is still the simpler option.
+
+## 4. Troubleshooting
 
 | Problem | Fix |
 |---|---|
