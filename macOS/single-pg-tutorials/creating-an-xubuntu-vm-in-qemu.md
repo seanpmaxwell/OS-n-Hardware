@@ -257,15 +257,15 @@ cvt 1680 1340 60
 **3. Add and apply it.** Paste everything after `Modeline` from that output into the first command:
 ```bash
 xrandr --newmode <everything after Modeline>
-xrandr --addmode Virtual-1 "1680x1340_60.00"
-xrandr --output Virtual-1 --mode "1680x1340_60.00"
+xrandr --addmode Virtual-1 "1280x720_60.00"
+xrandr --output Virtual-1 --mode "1280x720_60.00"
 ```
 
 Example:
 ```sh
-xrandr --newmode "1680x1340_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync
-xrandr --addmode Virtual-1 "1680x1340_60.00"
-xrandr --output Virtual-1 --mode "1680x1340_60.00"
+xrandr --newmode "1280x720_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync
+xrandr --addmode Virtual-1 "1280x720_60.00"
+xrandr --output Virtual-1 --mode "1280x720_60.00"
 ```
 
 `cvt` may round the width to a multiple of 8, so use the exact mode name it prints.
@@ -275,9 +275,9 @@ xrandr --output Virtual-1 --mode "1680x1340_60.00"
 The `<everything after Modeline>` part was a placeholder. Here it is filled in with your numbers; paste all three lines:
 
 ```bash
-xrandr --newmode "1680x1340_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync
-xrandr --addmode Virtual-1 "1680x1340_60.00"
-xrandr --output Virtual-1 --mode "1680x1340_60.00"
+xrandr --newmode "1280x720_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync
+xrandr --addmode Virtual-1 "1280x720_60.00"
+xrandr --output Virtual-1 --mode "1280x720_60.00"
 ```
 
 The screen should switch right away. If you want to undo it:
@@ -292,9 +292,9 @@ Once you're happy with it, this saves it for future logins. It replaces any exis
 
 ```bash
 cat > ~/.xprofile <<'EOF'
-xrandr --newmode <"1680x1340_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync>
-xrandr --addmode Virtual-1 <"1680x1340_60.00">
-xrandr --output Virtual-1 --mode <"1680x1340_60.00">
+xrandr --newmode <"1280x720_60.00" 189.25 1680 1800 1976 2272 1340 1343 1353 1389 -hsync +vsync>
+xrandr --addmode Virtual-1 <"1280x720_60.00">
+xrandr --output Virtual-1 --mode <"1280x720_60.00">
 EOF
 ```
 
