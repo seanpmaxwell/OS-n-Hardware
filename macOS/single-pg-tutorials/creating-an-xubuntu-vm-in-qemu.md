@@ -19,7 +19,8 @@ uname -m
 
 1. [Intel/AMD](#1-intelamd)
 2. [Apple silicon](#2-apple-silicon)
-4. [Troubleshooting](#3-troubleshooting)
+3. [Handling the VMs window size and sharpness](#3-handling-the-vms-window-size-and-sharpness)
+4. [Troubleshooting](#4-troubleshooting)
 
 ---
 
@@ -139,6 +140,8 @@ df -h /
 
 For clipboard sharing to work, run `sudo apt install spice-vdagent` inside the VM and restart it. Clipboard sharing exposes anything you copy, passwords included, to the Mac side, so drop the last three lines if you don't want that.
 
+For routine updates, I recommend this script [here](https://github.com/seanpmaxwell/OS-n-Hardware/blob/main/linux/routine-update/routine-update--xubuntu-qemu.sh) because it contains safety measures geared towards VMs.
+
 
 ## 2. Apple silicon
 
@@ -224,7 +227,7 @@ Disk resizing, clipboard setup, and its caveat are the same as in Intel/AMD Step
 
 ***
 
-## 3. Handling the VM's window size and sharpness
+## 3. Handling the VMs window size and sharpness
 
 If your monitor has very different display configurations than the VM, this can make the content of the VM very ugly. To fix this, we need to set a window resolution in the boot command and also in Xubuntu. Note: your setting may not be available in the Systems Settings UI so use the terminal:
 
