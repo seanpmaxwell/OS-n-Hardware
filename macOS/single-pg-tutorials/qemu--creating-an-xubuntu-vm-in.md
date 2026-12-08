@@ -20,7 +20,8 @@ uname -m
 1. [Intel/AMD](#1-intelamd)
 2. [Apple silicon](#2-apple-silicon)
 3. [Handling the VMs window size and sharpness](#3-handling-the-vms-window-size-and-sharpness)
-4. [Troubleshooting](#4-troubleshooting)
+4. [Connecting external media (e.g. thumb drive)](#4-connecting-external-media-eg-thumb-drive)
+5. [Troubleshooting](#5-troubleshooting)
 
 ---
 
@@ -315,7 +316,60 @@ If `xrandr` reports that it can't open the display, you're probably at a text co
 
 ***
 
-## 4. Troubleshooting
+## 4. Connecting external media (e.g. thumb drive):
+
+QEMU doesn't pass host devices to the guest automatically, so `qemu-xhci` only gives the VM a USB controller with your virtual keyboard and tablet on it. On macOS, the most reliable fix is to hand the stick to the VM as a raw disk.
+
+1. Find the stick** (on the Mac):
+
+```bash
+diskutil list external physical
+```
+
+Note its identifier, for example `/dev/disk4`. Check the size and name carefully, because the guest gets full write access to that disk.
+
+2. Unmount it (don't eject it) and give your user access:**
+
+```bash
+diskutil unmountDisk /dev/disk4
+sudo chown "$USER" /dev/disk4 /dev/rdisk4
+```
+
+3. Shut down the VM and add these two lines** to your command, after the `-device qemu-xhci ...` line:
+
+```bash
+  -drive if=none,id=stick,format=raw,file=/dev/rdisk4 \
+  -device usb-storage,drive=stick \
+```
+
+4. In the guest**, assuming it runs Linux:
+
+```bash
+lsblk
+sudo mount /dev/sda1 /mnt   # use the name lsblk shows
+```
+
+- **"Permission denied":** run the whole QEMU command with `sudo`. If `$FIRMWARE` and `$DISK_IMAGE` are only shell variables, use full paths or `sudo FIRMWARE="$FIRMWARE" DISK_IMAGE="$DISK_IMAGE" qemu-system-aarch64 ...`.
+- **"Resource busy":** macOS has mounted the stick again, so rerun `diskutil unmountDisk`.
+- **After replugging:** the disk number can change, so check it again.
+- **When you're done:** unmount it in the guest, shut down the VM, then run `diskutil eject /dev/disk4`.
+
+QEMU can also pass through the USB device itself (`-device usb-host,vendorid=...,productid=...`). For storage sticks on macOS this often fails because the system's own driver holds on to the device, so I'd use the raw disk method.
+
+5. If the external device is a microSD card:
+
+The same commands work, because macOS treats a microSD card as just another disk. There's one difference in step 1, depending on how it's connected:
+
+- **USB card reader:** `diskutil list external physical` should show it.
+- **Built-in SD slot:** macOS may list it as *internal*, so that command can miss it. Run `diskutil list` instead and identify the card by its size and name. Be extra careful here, since your Mac's own drive is in that list too.
+
+Then use the card's number in place of `disk4`. Pass the whole disk (`/dev/rdisk4`), not a partition (`/dev/rdisk4s1`).
+
+The guest will still see it as a USB drive, so it will probably show up as `/dev/sda` rather than `/dev/mmcblk0`. If it mounts read-only and you're using a full-size SD adapter, check that the adapter's lock switch is off.
+
+***
+
+## 5. Troubleshooting
 
 | Problem | Fix |
 |---|---|
