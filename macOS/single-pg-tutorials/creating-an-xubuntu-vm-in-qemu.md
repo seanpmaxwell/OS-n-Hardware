@@ -196,6 +196,10 @@ The first boot takes a minute or two with a black screen. That's normal.
 
 The Ubuntu Server installer is text-based. Accept the defaults, use the whole virtual disk, and skip the extra snap packages. After it finishes, shut the VM down, remove the `-drive ...<iso>...` line, boot with the Step 9 command below, log in, and run:
 
+Troubleshooting:
+- If you can't see the bottom of the screen on some pages, push the down arrow a bunch of times then push up once to select done, except for the server configuration page, that also has a reset button so hit up twice.
+- 
+
 ```bash
 sudo apt update
 sudo apt install xubuntu-desktop
