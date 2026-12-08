@@ -23,7 +23,7 @@ uname -m
 4. [Connecting external media (e.g. thumb drive)](#4-connecting-external-media-eg-thumb-drive)
 5. [Troubleshooting](#5-troubleshooting)
 
----
+<p align="center">· · ·</p>
 
 ## 1. Intel/AMD
 
@@ -33,6 +33,8 @@ uname -m
 brew install qemu
 qemu-system-x86_64 --version
 ```
+
+<p align="center">· · ·</p>
 
 ### Step 2: Make a work folder
 
@@ -145,6 +147,7 @@ df -h /
 
 For routine updates, I recommend this script [here](https://github.com/seanpmaxwell/OS-n-Hardware/blob/main/linux/routine-update/routine-update--xubuntu-qemu.sh) because it contains safety measures geared towards VMs.
 
+<p align="center">· · ·</p>
 
 ## 2. Apple silicon
 
@@ -228,7 +231,7 @@ qemu-system-aarch64 \
 
 Clipboard setup and its caveat are the same as in Intel/AMD Step 9.
 
-***
+<p align="center">· · ·</p>
 
 ## 3. Handling the VMs window size and sharpness
 
@@ -314,7 +317,7 @@ Xfce's saved display settings can sometimes override it. In that case, add them 
 
 If `xrandr` reports that it can't open the display, you're probably at a text console or in an SSH session, so run it from a terminal on the desktop. For your setup, changing `xres` and `yres` in the boot script is still the simpler option.
 
-***
+<p align="center">· · ·</p>
 
 ## 4. Connecting external media (e.g. thumb drive):
 
@@ -367,7 +370,7 @@ Then use the card's number in place of `disk4`. Pass the whole disk (`/dev/rdisk
 
 The guest will still see it as a USB drive, so it will probably show up as `/dev/sda` rather than `/dev/mmcblk0`. If it mounts read-only and you're using a full-size SD adapter, check that the adapter's lock switch is off.
 
-***
+<p align="center">· · ·</p>
 
 ## 5. Troubleshooting
 
