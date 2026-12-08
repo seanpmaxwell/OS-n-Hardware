@@ -198,7 +198,7 @@ The Ubuntu Server installer is text-based. Accept the defaults, use the whole vi
 
 Troubleshooting:
 - If you can't see the bottom of the screen on some pages, push the down arrow a bunch of times then push up once to select done, except for the server configuration page, that also has a reset button so hit up twice.
-- 
+- The command below to install `xubuntu-desktop` takes a while, if it asks you to choose a display manager, pick lightdm.
 
 ```bash
 sudo apt update
