@@ -11,7 +11,7 @@ sudo apt update && sudo apt install -y git curl jq openssh-client
 - 2 ways to call the script:
   - Copy **`setup-git.sh`** (in this github folder) to your local directory and run it with bash, passing your github username as the first (and only argument)
   - Call the script directly:
-    - `curl -fsSL https://raw.githubusercontent.com/seanpmaxwell/OS-n-Hardware/refs/heads/main/_generic-software-utils/git/setup-local-ssh-creds.sh | bash <your github username>`
+    - `curl -fsSL https://raw.githubusercontent.com/seanpmaxwell/OS-n-Hardware/refs/heads/main/_generic-software-utils/git/setup-local-ssh-creds.sh | bash -s -- <your github username>`
 
 - Follow the prompts: don't enter a passphrase unless you want to use it every time you run git push.
 - To override the name from your GitHub profile, use `./setup-git.sh <github username> "Your Name"`.
