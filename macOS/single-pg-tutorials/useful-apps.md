@@ -25,3 +25,4 @@
 ### Dev Tools (not including IDEs, those are under text editors)
 - **RunJS:** live interactive javascript environment
 - **OrbStack:** simulate Linux environment in MacOS (not a full virtual machine but gives you the linux command-line in an isolated environment)
+- **Ghostty:** terminal app with which is more friendly to multi-line copy n paste
